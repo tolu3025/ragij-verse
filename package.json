@@ -17,6 +17,7 @@
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@google/genai": "^1.30.0",
     "@rive-app/react-canvas": "^4.43.0",
+    "@supabase/supabase-js": "^2.120.0",
     "katex": "^0.19.1",
     "next": "^15.5.0",
     "react": "^19.1.0",

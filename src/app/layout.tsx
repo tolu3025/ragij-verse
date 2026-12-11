@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   title: "VERSE by RAGIH",
   description: "Discover yourself. Explore your potential. Build what comes next.",
   manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#07070d", width: "device-width", initialScale: 1 };

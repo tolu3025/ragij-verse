@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import Link from "next/link";
 import { GameIcon } from "@/components/GameIcon";
 import { EVENTS_FILE } from "@/lib/server/eventsFile";
+import { getSupabaseServer } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,28 @@ interface EventRow {
 }
 
 async function readEvents(): Promise<EventRow[]> {
+  const sb = getSupabaseServer();
+  if (sb) {
+    try {
+      const { data, error } = await sb
+        .from("verse_events")
+        .select("learner_id, path, age_band, type, props, at")
+        .order("at", { ascending: true })
+        .limit(5000);
+      if (!error && Array.isArray(data) && data.length > 0) {
+        return data.map((r) => ({
+          learnerId: String(r.learner_id),
+          path: r.path ?? undefined,
+          ageBand: r.age_band ?? undefined,
+          type: String(r.type),
+          props: (r.props as Record<string, unknown>) ?? {},
+          at: String(r.at),
+        }));
+      }
+    } catch {
+      // fall through to local file
+    }
+  }
   try {
     const raw = await fs.readFile(EVENTS_FILE, "utf8");
     return raw

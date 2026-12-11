@@ -76,9 +76,25 @@ export function loadState(): VerseState {
   }
 }
 
+let syncTimer: ReturnType<typeof setTimeout> | null = null;
+
+function scheduleSupabaseSync(s: VerseState) {
+  if (typeof window === "undefined" || !s.profile?.learnerId) return;
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    fetch("/api/verse/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({ state: s }),
+    }).catch(() => {});
+  }, 1200);
+}
+
 function saveState(s: VerseState) {
   localStorage.setItem(KEY, JSON.stringify(s));
   window.dispatchEvent(new CustomEvent("verse:state"));
+  scheduleSupabaseSync(s);
 }
 
 export function updateState(fn: (s: VerseState) => VerseState | void) {
