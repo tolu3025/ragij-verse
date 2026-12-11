@@ -1,0 +1,9 @@
+{
+  "name": "VERSE by RAGIH",
+  "short_name": "VERSE",
+  "description": "Discover yourself. Explore your potential. Build what comes next.",
+  "start_url": "/verse",
+  "display": "standalone",
+  "background_color": "#07070d",
+  "theme_color": "#07070d"
+}

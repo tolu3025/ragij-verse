@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VERSE by RAGIH</string>
+    <string name="title_activity_main">VERSE by RAGIH</string>
+    <string name="package_name">com.ragih.verse</string>
+    <string name="custom_url_scheme">com.ragih.verse</string>
+</resources>

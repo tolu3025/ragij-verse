@@ -1,0 +1,98 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:7" styleId="0:5" width="400" height="400" name="VerseCompanion" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Fill name="Background">
+            <SolidColor colorValue="FF07070D" name="Ink"/>
+        </Fill>
+
+        <!-- Orbiting neon energy ring -->
+        <Shape x="200" y="200" name="OuterRing" id="0:14">
+            <Polygon originX="0.5" originY="0.5" width="260" height="260" points="6" cornerRadius="28" name="HexRing"/>
+            <Stroke thickness="4" name="RingStroke">
+                <SolidColor colorValue="FF8B5CFF" name="Violet"/>
+            </Stroke>
+        </Shape>
+
+        <!-- Counter-rotating accent diamond ring -->
+        <Shape x="200" y="200" name="InnerHalo" id="0:15">
+            <Ellipse originX="0.5" originY="0.5" width="204" height="204" name="HaloCircle"/>
+            <Stroke thickness="3" name="HaloStroke">
+                <SolidColor colorValue="FF2EE6A6" name="Mint"/>
+            </Stroke>
+        </Shape>
+
+        <!-- Glowing companion core -->
+        <Shape x="200" y="200" name="CoreBody" id="0:16">
+            <Ellipse originX="0.5" originY="0.5" width="156" height="156" name="CoreCircle"/>
+            <Fill name="CoreFill">
+                <SolidColor colorValue="FF161624" name="CoreInk"/>
+            </Fill>
+            <Stroke thickness="4" name="CoreBorder">
+                <SolidColor colorValue="FFFFB547" name="Amber"/>
+            </Stroke>
+        </Shape>
+
+        <!-- Expressive glowing eyes -->
+        <Shape x="172" y="194" name="LeftEye" id="0:17">
+            <Rectangle originX="0.5" originY="0.5" width="20" height="26" cornerRadiusTL="10" cornerRadiusTR="10" cornerRadiusBL="10" cornerRadiusBR="10" name="LeftEyeRect"/>
+            <Fill name="LeftEyeFill">
+                <SolidColor colorValue="FF5FC8FF" name="Sky"/>
+            </Fill>
+        </Shape>
+        <Shape x="228" y="194" name="RightEye" id="0:18">
+            <Rectangle originX="0.5" originY="0.5" width="20" height="26" cornerRadiusTL="10" cornerRadiusTR="10" cornerRadiusBL="10" cornerRadiusBR="10" name="RightEyeRect"/>
+            <Fill name="RightEyeFill">
+                <SolidColor colorValue="FF5FC8FF" name="Sky"/>
+            </Fill>
+        </Shape>
+
+        <StateMachine name="CompanionFlow" id="0:7">
+            <StateMachineLayer name="IdleFlow" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation loopValue="loop" duration="180" name="OrbitAndBreathe" id="0:6">
+            <KeyedObject objectId="0:14">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="6.2831855" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:16">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.06" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.06" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:17">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="156"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.12" interpolationType="cubic" frame="164"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="172"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:18">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="156"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.12" interpolationType="cubic" frame="164"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="172"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

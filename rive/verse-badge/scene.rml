@@ -1,0 +1,68 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:7" styleId="0:5" width="320" height="320" name="VerseBadge" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Fill name="Background">
+            <SolidColor colorValue="FF07070D" name="Ink"/>
+        </Fill>
+
+        <!-- Rotating hexagonal halo -->
+        <Shape x="160" y="160" name="BadgeHalo" id="0:14">
+            <Polygon originX="0.5" originY="0.5" width="220" height="220" points="6" cornerRadius="24" name="HaloPoly"/>
+            <Stroke thickness="4" name="HaloStroke">
+                <SolidColor colorValue="FFFFB547" name="Gold"/>
+            </Stroke>
+        </Shape>
+
+        <!-- Pulsing inner shield emblem -->
+        <Shape x="160" y="160" name="ShieldCore" id="0:15">
+            <Polygon originX="0.5" originY="0.5" width="164" height="164" points="6" cornerRadius="18" name="ShieldPoly"/>
+            <Fill name="ShieldFill">
+                <SolidColor colorValue="FF1D182F" name="ShieldBg"/>
+            </Fill>
+            <Stroke thickness="5" name="ShieldStroke">
+                <SolidColor colorValue="FF2EE6A6" name="Mint"/>
+            </Stroke>
+        </Shape>
+
+        <!-- Center trophy star -->
+        <Shape x="160" y="160" name="StarEmblem" id="0:16">
+            <Star originX="0.5" originY="0.5" width="84" height="84" points="5" innerRadius="0.46" name="StarPath"/>
+            <Fill name="StarFill">
+                <SolidColor colorValue="FFFFB547" name="AmberGold"/>
+            </Fill>
+        </Shape>
+
+        <StateMachine name="BadgeMachine" id="0:7">
+            <StateMachineLayer name="Shimmer" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation loopValue="loop" duration="150" name="BadgePulse" id="0:6">
+            <KeyedObject objectId="0:14">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="6.2831855" interpolationType="linear" frame="150"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:16">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" interpolationType="cubic" frame="75"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="150"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.14" interpolationType="cubic" frame="75"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="150"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

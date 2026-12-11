@@ -1,0 +1,140 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:7" styleId="0:5" width="400" height="400" name="ConversationOrb" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <!-- Outer resonant voice wave ring -->
+        <Shape x="200" y="200" name="VoiceWaveOuter" id="0:10">
+            <Ellipse originX="0.5" originY="0.5" width="320" height="320" name="OuterWaveCircle"/>
+            <Stroke thickness="2.5" name="OuterWaveStroke">
+                <SolidColor colorValue="668B5CFF" name="OuterViolet"/>
+            </Stroke>
+        </Shape>
+
+        <!-- Mid orbiting energy ring -->
+        <Shape x="200" y="200" name="VoiceWaveMid" id="0:11">
+            <Ellipse originX="0.5" originY="0.5" width="268" height="268" name="MidWaveCircle"/>
+            <Stroke thickness="3.5" name="MidWaveStroke">
+                <SolidColor colorValue="995FC8FF" name="MidSky"/>
+            </Stroke>
+        </Shape>
+
+        <!-- Glossy outer glass shell -->
+        <Shape x="200" y="200" name="GlassShell" id="0:12">
+            <Ellipse originX="0.5" originY="0.5" width="224" height="224" name="GlassCircle"/>
+            <Fill name="GlassFill">
+                <SolidColor colorValue="22FFFFFF" name="GlassTint"/>
+            </Fill>
+            <Stroke thickness="3" name="GlassRim">
+                <SolidColor colorValue="99FFF4C2" name="RimGlow"/>
+            </Stroke>
+        </Shape>
+
+        <!-- Luminous conversation orb core -->
+        <Shape x="200" y="200" name="OrbCore" id="0:13">
+            <Ellipse originX="0.5" originY="0.5" width="194" height="194" name="CoreSphere"/>
+            <Fill name="CoreFill">
+                <SolidColor colorValue="FF8B5CFF" name="CoreColor"/>
+            </Fill>
+        </Shape>
+
+        <!-- Inner radiant plasma swirl -->
+        <Shape x="192" y="186" name="PlasmaHighlight" id="0:14">
+            <Ellipse originX="0.5" originY="0.5" width="128" height="118" name="PlasmaBlob"/>
+            <Fill name="PlasmaFill">
+                <SolidColor colorValue="885FC8FF" name="PlasmaCyan"/>
+            </Fill>
+        </Shape>
+
+        <!-- Warm golden specular highlight -->
+        <Shape x="232" y="152" name="SpecularDot" id="0:15">
+            <Ellipse originX="0.5" originY="0.5" width="44" height="26" name="SpecEllipse"/>
+            <Fill name="SpecFill">
+                <SolidColor colorValue="AAFFFFFF" name="SpecWhite"/>
+            </Fill>
+        </Shape>
+
+        <!-- Native Rive 3-bar realtime voice wave inside orb (no external overlay) -->
+        <Shape x="170" y="200" name="BarLeft" id="0:16">
+            <Rectangle originX="0.5" originY="0.5" width="14" height="34" cornerRadiusTL="7" cornerRadiusTR="7" cornerRadiusBL="7" cornerRadiusBR="7" name="BarLeftRect"/>
+            <Fill name="BarLeftFill">
+                <SolidColor colorValue="EEFFFFFF" name="BarWhiteL"/>
+            </Fill>
+        </Shape>
+        <Shape x="200" y="200" name="BarCenter" id="0:17">
+            <Rectangle originX="0.5" originY="0.5" width="14" height="52" cornerRadiusTL="7" cornerRadiusTR="7" cornerRadiusBL="7" cornerRadiusBR="7" name="BarCenterRect"/>
+            <Fill name="BarCenterFill">
+                <SolidColor colorValue="FFFFFFFF" name="BarWhiteC"/>
+            </Fill>
+        </Shape>
+        <Shape x="230" y="200" name="BarRight" id="0:18">
+            <Rectangle originX="0.5" originY="0.5" width="14" height="34" cornerRadiusTL="7" cornerRadiusTR="7" cornerRadiusBL="7" cornerRadiusBR="7" name="BarRightRect"/>
+            <Fill name="BarRightFill">
+                <SolidColor colorValue="EEFFFFFF" name="BarWhiteR"/>
+            </Fill>
+        </Shape>
+
+        <StateMachine name="ConversationMachine" id="0:7">
+            <StateMachineLayer name="OrbFlow" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:20"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:20"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation loopValue="loop" duration="120" name="VoicePulse" id="0:6">
+            <KeyedObject objectId="0:10">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.96" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.08" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.96" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.96" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.08" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.96" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:13">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.05" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.05" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:16">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.65" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.45" interpolationType="cubic" frame="30"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.7" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.65" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:17">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.6" interpolationType="cubic" frame="30"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.5" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.7" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.35" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:18">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.35" interpolationType="cubic" frame="40"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.65" interpolationType="cubic" frame="80"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.7" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

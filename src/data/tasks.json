@@ -1,0 +1,527 @@
+{
+  "schema_version": "2.0.0",
+  "ecosystem": "RAGIH VERSE",
+  "description": "Interactive system-simulation and implementation tasks following the VERSE loop (PLAY -> LEARN -> CREATE).",
+  "total_tasks": 36,
+  "tasks": [
+    {
+      "task_id": "TSK-SYS-001-A",
+      "mission_id": "MSN-SYS-001",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "architecture_simulator",
+      "prompt": "Live Traffic Simulator: 10,000 users hit `Server-1` (capacity: 2,500 req/sec). CPU hits 100% and requests drop. Drag `Load Balancer` and 3 `App Server` nodes onto the canvas and run the traffic spike.",
+      "validation_rule": "has_load_balancer == True and active_servers >= 4 and dropped_requests == 0",
+      "verse_voice_hint": "One server can only handle 2,500 requests. Put a Load Balancer in front to split traffic across 4 servers!",
+      "success_feedback": "0% dropped requests! You just eliminated a Single Point of Failure using horizontal scaling.",
+      "xp": 60
+    },
+    {
+      "task_id": "TSK-SYS-001-B",
+      "mission_id": "MSN-SYS-001",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "single_select",
+      "prompt": "All 4 App Servers are now healthy, yet the app slows down again because all 4 are querying the exact same `Primary Database` simultaneously. What architectural pattern relieves read pressure?",
+      "options": [
+        "Add Read Replicas + a Cache layer (Redis) for repeated queries",
+        "Write cleaner HTML and CSS on the frontend",
+        "Restart the App Servers every 5 minutes"
+      ],
+      "correct_answer": "Add Read Replicas + a Cache layer (Redis) for repeated queries",
+      "verse_voice_hint": "Scaling app servers just moves the bottleneck downstream to the database unless you cache or replicate reads.",
+      "success_feedback": "Spot on! Scaling one tier always reveals the next bottleneck—great architects think end-to-end.",
+      "xp": 70
+    },
+    {
+      "task_id": "TSK-SYS-001-C",
+      "mission_id": "MSN-SYS-001",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "architecture_canvas",
+      "prompt": "Design the complete resilient topology (`Client → CDN → Load Balancer → 4 App Servers → Cache → Primary DB + Read Replica`) and survive a simulated server crash.",
+      "validation_rule": "survives_node_kill == True and p99_latency_ms < 150",
+      "verse_voice_hint": "Make sure static assets hit the CDN and database reads hit the Cache before touching Primary DB.",
+      "success_feedback": "System survived a live server failure with 82ms latency! Blueprint saved to your portfolio.",
+      "xp": 70
+    },
+    {
+      "task_id": "TSK-SYS-002-A",
+      "mission_id": "MSN-SYS-002",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "sequence_fault_injector",
+      "prompt": "Simulate a flaky network: Client sends `POST /pay ₦1500`, server debits wallet, but the response drops before reaching the phone. User taps 'Pay' again. Watch what happens without an Idempotency Key.",
+      "options": [
+        "Wallet is debited twice (₦3,000) because the server treats the retry as a brand-new payment",
+        "The phone automatically refunds the money",
+        "Nothing happens"
+      ],
+      "correct_answer": "Wallet is debited twice (₦3,000) because the server treats the retry as a brand-new payment",
+      "verse_voice_hint": "Without a unique request ID, a retry looks identical to a second purchase.",
+      "success_feedback": "Exactly! Network retries are guaranteed in the real world—your system must expect them.",
+      "xp": 100
+    },
+    {
+      "task_id": "TSK-SYS-002-B",
+      "mission_id": "MSN-SYS-002",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "architecture_flow_builder",
+      "prompt": "Place the `Idempotency Check` and `Atomic DB Transaction (Debit + Ledger Entry)` in the exact order required before calling the external bank payout API.",
+      "options": [
+        "1. Check Idempotency Key → 2. Atomic DB Debit & Ledger Lock → 3. Call Payout Provider → 4. Save Final State",
+        "1. Call Payout Provider → 2. Check Balance → 3. Write Ledger",
+        "1. Return 200 OK → 2. Check Idempotency Key"
+      ],
+      "correct_answer": "1. Check Idempotency Key → 2. Atomic DB Debit & Ledger Lock → 3. Call Payout Provider → 4. Save Final State",
+      "verse_voice_hint": "Always deduplicate first and lock ledger funds atomically before moving external money.",
+      "success_feedback": "Textbook fintech engineering! Zero race conditions, zero double debits.",
+      "xp": 110
+    },
+    {
+      "task_id": "TSK-SYS-002-C",
+      "mission_id": "MSN-SYS-002",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "mini_sandbox",
+      "prompt": "Fire 5 duplicate payment requests with the same `idempotency_key = 'txn_991'` in the stress tester and verify wallet balance drops only once while returning the cached receipt.",
+      "validation_rule": "ledger_entries == 1 and responses_returned == 5",
+      "verse_voice_hint": "Store the first completed response against `idempotency_key` so retries return the exact same receipt.",
+      "success_feedback": "5 retries handled cleanly—wallet debited once! Reliability blueprint unlocked.",
+      "xp": 110
+    },
+    {
+      "task_id": "TSK-SYS-003-A",
+      "mission_id": "MSN-SYS-003",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "single_select",
+      "prompt": "A field app writes directly to a remote cloud API on every form save. What happens when a researcher enters a rural zone with zero cellular signal?",
+      "options": [
+        "Every save fails or spins forever, blocking field work and losing observations",
+        "The cloud API still receives the data via Bluetooth",
+        "The app speeds up automatically"
+      ],
+      "correct_answer": "Every save fails or spins forever, blocking field work and losing observations",
+      "verse_voice_hint": "Cloud-first architectures assume constant connectivity—which breaks in real field conditions.",
+      "success_feedback": "Right! Local-first design treats the device database as the primary source of truth.",
+      "xp": 120
+    },
+    {
+      "task_id": "TSK-SYS-003-B",
+      "mission_id": "MSN-SYS-003",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "matching",
+      "prompt": "Match each offline-first component to its system role: `Local SQLite/IndexedDB`, `Outbox Sync Queue`, `Conflict Resolution Policy`.",
+      "correct_answer": {
+        "Local SQLite/IndexedDB": "Instant zero-latency reads & writes offline",
+        "Outbox Sync Queue": "Tracks pending mutations to replay when online",
+        "Conflict Resolution Policy": "Merges edits when two users update the same record offline"
+      },
+      "verse_voice_hint": "Think of the Outbox Queue like unsent SMS messages waiting for signal bars.",
+      "success_feedback": "You've mapped the exact architecture behind modern offline-capable mobile systems.",
+      "xp": 140
+    },
+    {
+      "task_id": "TSK-SYS-003-C",
+      "mission_id": "MSN-SYS-003",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "architecture_simulator",
+      "prompt": "Simulate 2 offline devices editing the same site record, reconnect both to the sync server, and configure field-level merge so neither device overwrites the other's work.",
+      "validation_rule": "data_loss == 0 and sync_converged == True",
+      "verse_voice_hint": "Choose field-level merge (CRDT/timestamp per field) rather than blind 'last-write-wins' on the whole document.",
+      "success_feedback": "Both devices converged with 100% data preserved! Distributed systems badge earned.",
+      "xp": 160
+    },
+    {
+      "task_id": "TSK-ENG-001-A",
+      "mission_id": "MSN-ENG-001",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "budget_allocator",
+      "prompt": "You have ₦50,000/month. A rookie developer spends ₦45,000 on an oversized 16-CPU web server, leaving ₦5,000 for an unindexed database. Run the benchmark and inspect the flamegraph.",
+      "options": [
+        "Web server sits at 5% CPU while the unindexed database takes 2,400ms per query",
+        "The app runs at 10ms",
+        "The frontend stops rendering"
+      ],
+      "correct_answer": "Web server sits at 5% CPU while the unindexed database takes 2,400ms per query",
+      "verse_voice_hint": "Throwing expensive compute at the wrong layer never fixes a slow data bottleneck.",
+      "success_feedback": "Classic engineering lesson: measure where time is actually spent before buying hardware!",
+      "xp": 70
+    },
+    {
+      "task_id": "TSK-ENG-001-B",
+      "mission_id": "MSN-ENG-001",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "single_select",
+      "prompt": "90% of traffic reads the exact same 'Top Campus Deals' list. Which zero-cost/low-cost engineering move drops database load by 90% immediately?",
+      "options": [
+        "Cache the query result in memory for 60 seconds + add a DB index on `category_id`",
+        "Rewrite the backend in a different programming language",
+        "Buy 3 more web servers"
+      ],
+      "correct_answer": "Cache the query result in memory for 60 seconds + add a DB index on `category_id`",
+      "verse_voice_hint": "The fastest database query is the one you don't have to run.",
+      "success_feedback": "Smart trade-off! A 60-second TTL cache + index beats raw hardware every time.",
+      "xp": 70
+    },
+    {
+      "task_id": "TSK-ENG-001-C",
+      "mission_id": "MSN-ENG-001",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "budget_allocator",
+      "prompt": "Re-allocate your ₦50,000 budget across `App Compute`, `Indexed DB`, and `In-Memory Cache` to achieve `< 80ms` average latency under ₦50,000.",
+      "validation_rule": "total_cost <= 50000 and avg_latency_ms < 80",
+      "verse_voice_hint": "Use a modest App instance, put budget into an Indexed DB + small Cache, and watch latency plummet.",
+      "success_feedback": "42ms latency at ₦38,000/month—₦12,000 under budget! That's real systems engineering.",
+      "xp": 80
+    },
+    {
+      "task_id": "TSK-ENG-002-A",
+      "mission_id": "MSN-ENG-002",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "single_select",
+      "prompt": "An admin clicks 'Send Campus Alert' and the API loops through 100,000 users synchronously inside the HTTP request. At user #4,200, the WhatsApp provider rate-limits the server and the HTTP request times out. What happened to the remaining 95,800 users?",
+      "options": [
+        "They never received the alert, and the admin has no idea who got it and who didn't",
+        "They received it twice",
+        "The browser finished the loop automatically"
+      ],
+      "correct_answer": "They never received the alert, and the admin has no idea who got it and who didn't",
+      "verse_voice_hint": "Long-running loops inside synchronous API requests are fragile and impossible to resume cleanly.",
+      "success_feedback": "Exactly! Synchronous coupling turns a temporary rate-limit into a total broadcast failure.",
+      "xp": 100
+    },
+    {
+      "task_id": "TSK-ENG-002-B",
+      "mission_id": "MSN-ENG-002",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "architecture_flow_builder",
+      "prompt": "Decouple the pipeline: `Admin API` enqueues jobs into a `Message Queue`, `Rate-Limited Workers` process batches, and failed messages route to a `Dead-Letter Queue (DLQ)`.",
+      "validation_rule": "has_queue == True and has_worker == True and has_dlq == True",
+      "verse_voice_hint": "The API should respond '202 Accepted' in 50ms while background workers drain the queue safely.",
+      "success_feedback": "Clean asynchronous decoupling! Your API stays fast while workers respect provider rate limits.",
+      "xp": 120
+    },
+    {
+      "task_id": "TSK-ENG-002-C",
+      "mission_id": "MSN-ENG-002",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "architecture_simulator",
+      "prompt": "Configure worker concurrency and exponential backoff retries so all 100,000 alerts deliver cleanly despite simulated third-party API throttling.",
+      "validation_rule": "delivery_rate == 1.0 and api_response_ms < 100",
+      "verse_voice_hint": "Enable exponential backoff on worker retries so rate-limited calls pause and resume smoothly.",
+      "success_feedback": "100,000/100,000 alerts delivered with zero API timeouts!",
+      "xp": 120
+    },
+    {
+      "task_id": "TSK-SWE-001-A",
+      "mission_id": "MSN-SWE-001",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "interactive_diagnostic",
+      "prompt": "Inspect Robot Unit-04's state telemetry: `speed = 0`, `destination = None`, `battery = 85`. Which two state variables are preventing the control system from moving?",
+      "expected_input_type": "multi_select",
+      "options": ["speed", "destination", "battery"],
+      "correct_answer": ["speed", "destination"],
+      "verse_voice_hint": "Look at what's missing or stuck at zero. Battery looks healthy at 85%!",
+      "success_feedback": "Spot on! Without a target destination and positive speed, the robot stays parked.",
+      "xp": 40
+    },
+    {
+      "task_id": "TSK-SWE-001-B",
+      "mission_id": "MSN-SWE-001",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "code_fill",
+      "prompt": "Initialize the system state with `'Main Library'` for `destination` and `5` for `speed`.",
+      "starter_code": "destination = ___\nspeed = ___",
+      "validation_rule": "destination == 'Main Library' and speed == 5",
+      "verse_voice_hint": "Wrap words in quotes so the runtime stores a string, while numbers stand alone.",
+      "success_feedback": "Nice! You just initialized valid system state in memory.",
+      "xp": 50
+    },
+    {
+      "task_id": "TSK-SWE-001-C",
+      "mission_id": "MSN-SWE-001",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "mini_sandbox",
+      "prompt": "Add a fail-safe guard: if `battery < 15`, override `destination = 'Charging Dock'` so the robot never dies mid-route.",
+      "starter_code": "destination = 'Main Library'\nspeed = 5\nbattery = 10\n# Write fail-safe condition below\n",
+      "validation_rule": "destination == 'Charging Dock'",
+      "verse_voice_hint": "Check `if battery < 15:` and reassign `destination` to `'Charging Dock'`.",
+      "success_feedback": "Fail-safe active! Good engineers always design for low-battery edge cases.",
+      "xp": 60
+    },
+    {
+      "task_id": "TSK-SWE-002-A",
+      "mission_id": "MSN-SWE-002",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "logic_puzzle",
+      "prompt": "State Machine Invariant: If `north_south_light` is `'GREEN'`, what MUST `east_west_light` be to maintain system safety?",
+      "expected_input_type": "single_select",
+      "options": ["GREEN", "YELLOW", "RED"],
+      "correct_answer": "RED",
+      "verse_voice_hint": "Think system invariants—two perpendicular lanes can never be green at the same time.",
+      "success_feedback": "Exactly. System invariants guarantee safety regardless of traffic load.",
+      "xp": 60
+    },
+    {
+      "task_id": "TSK-SWE-002-B",
+      "mission_id": "MSN-SWE-002",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "code_fill",
+      "prompt": "Complete the state transition rule so the signal switches to `'GREEN'` when `cars_waiting > 3`.",
+      "starter_code": "cars_waiting = 5\nif cars_waiting ___ 3:\n    signal = 'GREEN'\nelse:\n    signal = 'RED'",
+      "validation_rule": "signal == 'GREEN'",
+      "verse_voice_hint": "Use the greater-than operator `>` to compare cars_waiting against 3.",
+      "success_feedback": "Clean state transition logic!",
+      "xp": 90
+    },
+    {
+      "task_id": "TSK-SWE-002-C",
+      "mission_id": "MSN-SWE-002",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "mini_sandbox",
+      "prompt": "Add a high-priority interrupt: if `ambulance_detected` is `True`, force `signal = 'GREEN'` regardless of car count.",
+      "starter_code": "cars_waiting = 1\nambulance_detected = True\n# Write your priority interrupt logic below\n",
+      "validation_rule": "signal == 'GREEN'",
+      "verse_voice_hint": "Evaluate `ambulance_detected` first so emergency interrupts preempt normal scheduling.",
+      "success_feedback": "Emergency preemption verified! Traffic system safe.",
+      "xp": 100
+    },
+    {
+      "task_id": "TSK-WEB-001-A",
+      "mission_id": "MSN-WEB-001",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "tag_matcher",
+      "prompt": "Match the DOM tree nodes to their structural role on a profile card: `<h1>`, `<p>`, `<button>`.",
+      "expected_input_type": "matching",
+      "correct_answer": {
+        "<h1>": "Main Name Heading",
+        "<p>": "Short Bio Text",
+        "<button>": "Connect Action"
+      },
+      "verse_voice_hint": "`h1` defines top-level document hierarchy, and `p` defines body text.",
+      "success_feedback": "You've mapped the DOM node hierarchy.",
+      "xp": 50
+    },
+    {
+      "task_id": "TSK-WEB-001-B",
+      "mission_id": "MSN-WEB-001",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "code_fill",
+      "prompt": "Populate your component tree with your name inside `<h1>` and your focus area inside `<p>`.",
+      "starter_code": "<div class='card'>\n  <h1>___</h1>\n  <p>___</p>\n</div>",
+      "validation_rule": "contains_non_empty_h1_and_p",
+      "verse_voice_hint": "Insert your creator name between `<h1>` and `</h1>`.",
+      "success_feedback": "DOM tree rendered cleanly!",
+      "xp": 60
+    },
+    {
+      "task_id": "TSK-WEB-001-C",
+      "mission_id": "MSN-WEB-001",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "mini_sandbox",
+      "prompt": "Apply CSS Box Model rules (`padding: 24px`, `border-radius: 16px`) to encapsulate your `.card` component.",
+      "starter_code": ".card {\n  background-color: #111827;\n  color: white;\n  /* Add padding and border-radius */\n}",
+      "validation_rule": "has_padding_and_border_radius",
+      "verse_voice_hint": "Use `padding: 24px;` and `border-radius: 16px;`.",
+      "success_feedback": "Component encapsulated and styled!",
+      "xp": 70
+    },
+    {
+      "task_id": "TSK-DES-001-A",
+      "mission_id": "MSN-DES-001",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "visual_audit",
+      "prompt": "Inspect this cluttered music screen: light-gray text on white, and 5 identical buttons. Which two design system flaws break usability?",
+      "expected_input_type": "multi_select",
+      "options": [
+        "Low color contrast",
+        "No visual hierarchy on primary action",
+        "Too few songs listed"
+      ],
+      "correct_answer": [
+        "Low color contrast",
+        "No visual hierarchy on primary action"
+      ],
+      "verse_voice_hint": "Ask yourself: does it pass contrast accessibility, and is the primary action obvious?",
+      "success_feedback": "Sharp eye! Systematic hierarchy eliminates user friction.",
+      "xp": 45
+    },
+    {
+      "task_id": "TSK-DES-001-B",
+      "mission_id": "MSN-DES-001",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "interactive_slider",
+      "prompt": "Tune the Play button scale and accent contrast token until it passes WCAG AA (`>= 4.5:1`).",
+      "validation_rule": "contrast_ratio >= 4.5 and primary_scale >= 1.3",
+      "verse_voice_hint": "Increase primary button scale and contrast until the accessibility meter turns green.",
+      "success_feedback": "WCAG AA passed!",
+      "xp": 50
+    },
+    {
+      "task_id": "TSK-DES-001-C",
+      "mission_id": "MSN-DES-001",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "mini_sandbox",
+      "prompt": "Align the player card to an 8px spatial grid with max 2 type weights.",
+      "validation_rule": "grid_aligned and font_weights <= 2",
+      "verse_voice_hint": "Use consistent 8px multiples for spacing.",
+      "success_feedback": "Design system tokens applied cleanly!",
+      "xp": 55
+    },
+    {
+      "task_id": "TSK-SEC-001-A",
+      "mission_id": "MSN-SEC-001",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "spot_the_phish",
+      "prompt": "Inspect the intercepted URL: `https://uniosun-portal.free-data-claim.xyz/login`. Which component violates the trust boundary?",
+      "options": [
+        "The `https://` prefix",
+        "The root domain `free-data-claim.xyz`",
+        "The `/login` path"
+      ],
+      "correct_answer": "The root domain `free-data-claim.xyz`",
+      "verse_voice_hint": "Subdomains can say anything—the root domain before the first `/` defines actual ownership.",
+      "success_feedback": "Threat boundary identified!",
+      "xp": 60
+    },
+    {
+      "task_id": "TSK-SEC-001-B",
+      "mission_id": "MSN-SEC-001",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "single_select",
+      "prompt": "In security architecture, why does TLS (`https://`) not prove domain authenticity?",
+      "options": [
+        "TLS encrypts the transport channel, but any domain owner can obtain a valid certificate",
+        "HTTPS only works on desktop browsers",
+        "Certificates expire every 10 minutes"
+      ],
+      "correct_answer": "TLS encrypts the transport channel, but any domain owner can obtain a valid certificate",
+      "verse_voice_hint": "Channel encryption protects data in transit, not identity trust.",
+      "success_feedback": "Exact architectural distinction!",
+      "xp": 70
+    },
+    {
+      "task_id": "TSK-SEC-001-C",
+      "mission_id": "MSN-SEC-001",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "mini_sandbox",
+      "prompt": "Draft a 3-point zero-trust link verification protocol for students.",
+      "validation_rule": "points >= 3 and mentions_domain_check",
+      "verse_voice_hint": "Include root-domain inspection and out-of-band verification.",
+      "success_feedback": "Security protocol published!",
+      "xp": 70
+    },
+    {
+      "task_id": "TSK-AI-001-A",
+      "mission_id": "MSN-AI-001",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "interactive_labeling",
+      "prompt": "Curate ground-truth labels for 6 campus waste samples (`Recyclable Plastic`, `Paper`, `Organic`) to feed the training pipeline.",
+      "validation_rule": "accuracy == 1.0",
+      "verse_voice_hint": "Clean upstream data prevents downstream model drift.",
+      "success_feedback": "100% clean ground-truth dataset!",
+      "xp": 50
+    },
+    {
+      "task_id": "TSK-AI-001-B",
+      "mission_id": "MSN-AI-001",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "single_select",
+      "prompt": "In production, the vision model degrades at night and on crushed bottles. What ML systems issue is occurring?",
+      "options": [
+        "Training-serving skew / data distribution shift",
+        "The CSS file is too large",
+        "Too many CPU cores"
+      ],
+      "correct_answer": "Training-serving skew / data distribution shift",
+      "verse_voice_hint": "Production inputs look different from the clean studio images used during training.",
+      "success_feedback": "Spot on! Production ML is 80% data pipeline engineering.",
+      "xp": 60
+    },
+    {
+      "task_id": "TSK-AI-001-C",
+      "mission_id": "MSN-AI-001",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "mini_sandbox",
+      "prompt": "Add low-light and deformation augmentations to the pipeline, retrain, and reach >= 90% validation accuracy.",
+      "validation_rule": "test_accuracy >= 0.90",
+      "verse_voice_hint": "Enable lighting and angle augmentations before triggering retraining.",
+      "success_feedback": "94% production accuracy achieved!",
+      "xp": 70
+    },
+    {
+      "task_id": "TSK-DAT-001-A",
+      "mission_id": "MSN-DAT-001",
+      "step_number": 1,
+      "loop_phase": "PLAY",
+      "interaction_type": "graph_route_picker",
+      "prompt": "Route A is 2 km with heavy congestion (14 mins). Route B is 3.5 km on clear road (8 mins). Which edge weight minimizes system latency?",
+      "options": [
+        "Route A (2 km)",
+        "Route B (8 mins)"
+      ],
+      "correct_answer": "Route B (8 mins)",
+      "verse_voice_hint": "Optimize for time-cost weights rather than raw Euclidean distance.",
+      "success_feedback": "Right! Dynamic edge weights drive real-time routing engines.",
+      "xp": 50
+    },
+    {
+      "task_id": "TSK-DAT-001-B",
+      "mission_id": "MSN-DAT-001",
+      "step_number": 2,
+      "loop_phase": "LEARN",
+      "interaction_type": "single_select",
+      "prompt": "How does a routing engine abstract a physical road network in memory?",
+      "options": [
+        "Intersections as Nodes; Roads as Weighted Edges",
+        "Images as Pixels",
+        "Users as Tables"
+      ],
+      "correct_answer": "Intersections as Nodes; Roads as Weighted Edges",
+      "verse_voice_hint": "Graph abstraction turns physical geography into fast mathematical traversal.",
+      "success_feedback": "Core graph abstraction mastered!",
+      "xp": 50
+    },
+    {
+      "task_id": "TSK-DAT-001-C",
+      "mission_id": "MSN-DAT-001",
+      "step_number": 3,
+      "loop_phase": "CREATE",
+      "interaction_type": "mini_sandbox",
+      "prompt": "Connect 4 campus hostels on the weighted graph and find a tour under 19 minutes total.",
+      "validation_rule": "total_minutes <= 19",
+      "verse_voice_hint": "Bypass the congested main-gate edge.",
+      "success_feedback": "Optimal 17-minute tour computed!",
+      "xp": 60
+    }
+  ]
+}
